@@ -307,7 +307,7 @@
             $('#acceptAnalytic').prop('checked', false);
         }
 
-        loadAnalyticScripts();
+        loadGoogleScripts();
         loadAdsenseScripts();
 
         elAccept.onclick = elAccept.ontouch = function(e) {
@@ -329,33 +329,39 @@
         }
     }
 
-    document.getElementById("acceptAnalytic").onclick = function() {
-        if (this.checked) {
-            setAcceptAnalytic();
-            window.location.reload(false);
-            hideNotice();
-        }
-        else {
-            deleteAcceptAnalytic();
-            loadAnalyticScripts();
-            if (!acceptAnalyticIsSet() && !acceptAdsenseIsSet()) {
-                showNotice();
+    var elAcceptAnalyticCheckbox = document.getElementById("acceptAnalytic");
+    if (elAcceptAnalyticCheckbox) {
+        elAcceptAnalyticCheckbox.onclick = function() {
+            if (this.checked) {
+                setAcceptAnalytic();
+                window.location.reload(false);
+                hideNotice();
             }
-        }
-    };
+            else {
+                deleteAcceptAnalytic();
+                loadGoogleScripts();
+                if (!acceptAnalyticIsSet() && !acceptAdsenseIsSet()) {
+                    showNotice();
+                }
+            }
+        };
+    }
 
-    document.getElementById("acceptAdsense").onclick = function() {
-        if (this.checked) {
-            setAcceptAdsense();
-            loadAdsenseScripts()
-            hideNotice();
-        }
-        else {
-            deleteAcceptAdsense();
-            loadAdsenseScripts();
-            if (!acceptAnalyticIsSet() && !acceptAdsenseIsSet()) {
-                showNotice();
+    var elAcceptAdsenseCheckbox = document.getElementById("acceptAdsense");
+    if (elAcceptAdsenseCheckbox) {
+        elAcceptAdsenseCheckbox.onclick = function() {
+            if (this.checked) {
+                setAcceptAdsense();
+                loadAdsenseScripts()
+                hideNotice();
             }
-        }
-    };
+            else {
+                deleteAcceptAdsense();
+                loadAdsenseScripts();
+                if (!acceptAnalyticIsSet() && !acceptAdsenseIsSet()) {
+                    showNotice();
+                }
+            }
+        };
+    }
 </script>
