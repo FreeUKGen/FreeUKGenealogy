@@ -170,12 +170,24 @@ class SproutInvisibleCaptchaService extends BaseApplicationComponent
 			return $this->rejectSubmission($returnResult);
 		}
 
-		// Pipe delimited list: 1|2|3|4
-		$method = $req->getPost('__METHOD');
+		// Use the methods from the plugin settings, not the posted __METHOD: a bot could leave
+		// __METHOD out (which skipped every check) or post a weaker method.
+		$savedMethod = strtoupper(trim($this->getSavedMethod()));
 
-		if (!$method)
+		if ($savedMethod === 'NONE')
 		{
 			return true;
+		}
+
+		// Pipe delimited list: 1|2|3|4 (getProtection() uses FULL when the setting is empty)
+		$method = $this->getMethodIds(
+			stripos($savedMethod, '|') !== false ? array_map('trim', explode('|', $savedMethod)) : ($savedMethod ?: self::METHOD_FULL_STRING)
+		);
+
+		// getProtection() also falls back to FULL for an unknown method name
+		if (!$method)
+		{
+			$method = (string) self::METHOD_FULL;
 		}
 
 		// Array of methods: array('full') | array('time', 'origin', 'honeypot', 'duplicate', 'javscript')
